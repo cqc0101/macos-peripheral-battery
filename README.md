@@ -46,6 +46,24 @@ For example, to unload ATK:
 launchctl bootout "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.atk.mouse-battery.plist"
 ```
 
+## FAQ / 常见问题
+
+### Why does my wireless HHKB Pro 2 show a mouse icon in the macOS Batteries widget?
+
+**HHKB Pro 2 改无线后，为什么在 macOS 原生「电池」小组件里显示成鼠标？**
+
+With the tested third-party wired-to-wireless kit, macOS classifies the Bluetooth battery record as a mouse. The HHKB helper publishes a keyboard record using the reported battery level and lets macOS merge the two entries after reconnection.
+
+已实测的第三方有线改无线套件在蓝牙模式下会被 macOS 电池服务归类为鼠标。HHKB 工具用键盘实报的电量发布键盘图标，并在重连后合并重复条目。
+
+### How can I see ATK A9 Ultra Max 2.0 2.4 GHz battery level on macOS?
+
+**ATK A9 Ultra Max 2.0 用 2.4G 接收器连接 Mac，怎么在原生「电池」小组件看电量？**
+
+Install the ATK helper and grant it Input Monitoring permission. It reads the battery level over USB HID from the `373B:11FE` receiver and publishes it to the built-in widget.
+
+安装 ATK 工具并授予「输入监控」权限后，程序通过 USB HID 从 `373B:11FE` 接收器读出电量，并显示在系统自带的「电池」小组件里。
+
 ## Credits
 
 The ATK code is a macOS port of the Mizu receiver implementation and uses the Compx protocol documented by atkctl. Their notices are included in [atk/LICENSE](atk/LICENSE) and [atk/atkctl-MIT.txt](atk/atkctl-MIT.txt).
